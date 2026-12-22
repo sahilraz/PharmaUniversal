@@ -1779,6 +1779,7 @@ app.get('/sitemap.xml', async (req, res) => {
     ];
 
     const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urlEntries.map((entry) => `  <url>
     <loc>${escapeHtml(entry.loc)}</loc>
@@ -1791,7 +1792,8 @@ ${regions.map((r) => `    <xhtml:link rel="alternate" hreflang="${escapeHtml(r.h
 </urlset>`;
 
     res.set('Cache-Control', 'public, max-age=3600');
-    res.type('application/xml').send(xml);
+    res.set('Content-Type', 'application/xml; charset=utf-8');
+    res.send(xml);
   } catch (err) {
     console.error('Sitemap error:', err.message);
     res.status(500).type('text/plain').send('Failed to generate sitemap');
