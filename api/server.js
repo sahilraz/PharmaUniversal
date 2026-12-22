@@ -12,17 +12,17 @@ import jwt from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
 import nodemailer from 'nodemailer';
 
-import Config from './models/Config.js';
-import Category from './models/Category.js';
-import Product from './models/Product.js';
-import User from './models/User.js';
-import Order from './models/Order.js';
-import Setting from './models/Setting.js';
-import Offer from './models/Offer.js';
-import Blog from './models/Blog.js';
-import seedData from './data/seedData.js';
-import { generatePharmaChatReply, lookupVerifiedOrder, formatOrderSummary } from './chatEngine.js';
-import { testAIProvider } from './aiClient.js';
+import Config from './_lib/models/Config.js';
+import Category from './_lib/models/Category.js';
+import Product from './_lib/models/Product.js';
+import User from './_lib/models/User.js';
+import Order from './_lib/models/Order.js';
+import Setting from './_lib/models/Setting.js';
+import Offer from './_lib/models/Offer.js';
+import Blog from './_lib/models/Blog.js';
+import seedData from './_lib/data/seedData.js';
+import { generatePharmaChatReply, lookupVerifiedOrder, formatOrderSummary } from './_lib/chatEngine.js';
+import { testAIProvider } from './_lib/aiClient.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
