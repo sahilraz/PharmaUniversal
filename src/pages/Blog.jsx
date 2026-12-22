@@ -90,7 +90,7 @@ const Blog = ({ config, blogs = [] }) => {
     <div className="bg-white min-h-screen font-display">
       <SEO
         title={activePost ? activePost.title : 'Blog & Health Insights'}
-        description={activePost ? activePost.excerpt : `Read health and pharmacy insights from ${config?.siteName || 'Pharma Universal'} for USA, UK & London.`}
+        description={activePost ? activePost.excerpt : `Read health and medication insights from ${config?.siteName || 'Pharma Universal'} for customers across the United States.`}
         image={activePost?.image}
         article={activePost}
         config={config}

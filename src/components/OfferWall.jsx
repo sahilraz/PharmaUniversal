@@ -140,7 +140,7 @@ const OfferWall = ({ offers = [], config }) => {
   const sectionTitle = config?.heroContent?.offerWallTitle || 'Exclusive Pharmacy Offers';
   const sectionSubtitle =
     config?.heroContent?.offerWallSubtitle ||
-    'Verified savings, express shipping perks & multi-pack deals across USA, UK & Worldwide.';
+    'Verified savings, express US shipping perks & multi-pack deals across all 50 states.';
 
   const handleCopy = (id, code) => {
     if (!code) return;

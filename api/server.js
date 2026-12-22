@@ -1748,16 +1748,21 @@ app.get('/sitemap.xml', async (req, res) => {
     const products = rawProducts.filter((p) => p.isAvailable !== false);
 
     const baseUrl = resolveBaseUrl(req, config);
-    const regions = config?.seo?.targetRegions?.length
+    const rawRegions = config?.seo?.targetRegions?.length
       ? config.seo.targetRegions
-      : [
-          { hreflang: 'en-US' },
-          { hreflang: 'en-GB' },
-          { hreflang: 'en-CA' },
-          { hreflang: 'es' },
-          { hreflang: 'fr' },
-          { hreflang: 'de' }
-        ];
+      : [{ hreflang: 'en-US' }, { hreflang: 'es-US' }];
+    const regions = [];
+    const seenHreflangs = new Set();
+    for (const r of rawRegions) {
+      const h = (r?.hreflang || '').trim();
+      if (h && !seenHreflangs.has(h.toLowerCase())) {
+        seenHreflangs.add(h.toLowerCase());
+        regions.push({ hreflang: h });
+      }
+    }
+    if (!seenHreflangs.has('en-us')) {
+      regions.unshift({ hreflang: 'en-US' });
+    }
 
     const staticPaths = [
       '/', '/shop', '/about', '/faq', '/how-it-works', '/contact-us',

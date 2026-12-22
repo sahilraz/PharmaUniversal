@@ -29,7 +29,7 @@ const currencySchema = new mongoose.Schema({
   symbol: { type: String, required: true, trim: true },
   name: { type: String, required: true, trim: true },
   rate: { type: Number, required: true, default: 1 },
-  localeCode: { type: String, default: 'en-GB' },
+  localeCode: { type: String, default: 'en-US' },
   localeLabel: { type: String, default: '' },
   flag: { type: String, default: '🌐' },
   isActive: { type: Boolean, default: true }
@@ -45,7 +45,7 @@ const configSchema = new mongoose.Schema({
     welcomeSubtitle: { type: String, default: 'Highly Rated Pharmacy for Pain, Anxiety and Insomnia Treatment' },
     welcomeDescription: {
       type: String,
-      default: 'Embarked on this journey with an aim to provide people with effective, safe, and easy to use medications to help eliminate & treat ailments and physical problems across the USA, UK, London, and worldwide.'
+      default: 'Committed to providing customers across all 50 US states with reliable, affordable, and discreetly delivered medications for pain relief, anxiety, and sleep wellness.'
     },
     offerWallTitle: { type: String, default: 'Exclusive Pharmacy Offers' },
     offerWallSubtitle: { type: String, default: 'Save on verified treatments with our latest promotional codes and seasonal deals' },
@@ -63,9 +63,9 @@ const configSchema = new mongoose.Schema({
     supportEmail: { type: String, default: 'support@pharmauniversal.com' }
   },
   seo: {
-    title: { type: String, default: 'Pharma Universal - Trusted Online Pharmacy USA, UK & London' },
-    description: { type: String, default: 'Buy verified pain relief, anxiety, and insomnia medications online with fast discreet delivery across the USA, UK, London, Canada, and Europe.' },
-    keywords: { type: String, default: 'online pharmacy USA, online pharmacy UK, London online pharmacy, buy pain medication online, sleeping pills online UK USA, anxiety medication delivery, zopiclone, tramadol, alprazolam, diazepam, tapentadol, carisoprodol' },
+    title: { type: String, default: 'Pharma Universal | Trusted US Online Pharmacy' },
+    description: { type: String, default: 'Shop quality pain relief, anxiety, and sleep medications online with fast, discreet tracked shipping across all 50 US states and secure USD checkout.' },
+    keywords: { type: String, default: 'US online pharmacy, buy medicine online USA, pain relief medication USA, anxiety relief medication, sleep aids online USA, discreet US shipping, online pharmacy United States, fast US delivery' },
     ogImage: { type: String, default: '/og-image.jpg' },
     canonicalBaseUrl: { type: String, default: '' },
     autoDetectHostname: { type: Boolean, default: true },
@@ -83,8 +83,8 @@ const configSchema = new mongoose.Schema({
     backlinks: { type: [backlinkSchema], default: [] }
   },
   localization: {
-    defaultLanguage: { type: String, default: 'en-GB' },
-    enabledLanguages: { type: [String], default: ['en-GB', 'en-IN', 'en-US', 'es', 'fr', 'de', 'hi', 'ar', 'ja', 'pt'] }
+    defaultLanguage: { type: String, default: 'en-US' },
+    enabledLanguages: { type: [String], default: ['en-US', 'es', 'en-GB', 'en-IN', 'fr', 'de', 'hi', 'ar', 'ja', 'pt'] }
   },
   currencies: { type: [currencySchema], default: [] },
   aiChat: {

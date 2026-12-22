@@ -9,14 +9,14 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { LANGUAGES, FALLBACK_CURRENCIES } from '../context/LanguageContext';
 
 const DEFAULT_MEDICAL_BACKLINKS = [
-  { label: 'FDA Drug Safety & Information', url: 'https://www.fda.gov/drugs', region: 'USA', rel: 'noopener noreferrer' },
-  { label: 'NHS Medicines A-Z Guide', url: 'https://www.nhs.uk/medicines/', region: 'UK', rel: 'noopener noreferrer' },
-  { label: 'MedlinePlus Drug Encyclopedia', url: 'https://medlineplus.gov/druginformation.html', region: 'Global', rel: 'noopener noreferrer' },
-  { label: 'Drugs.com Medication Reference', url: 'https://www.drugs.com/', region: 'Global', rel: 'noopener noreferrer' },
+  { label: 'FDA Drug Safety & Medications', url: 'https://www.fda.gov/drugs', region: 'USA', rel: 'noopener noreferrer' },
+  { label: 'MedlinePlus (NIH) Drug Info', url: 'https://medlineplus.gov/druginformation.html', region: 'USA', rel: 'noopener noreferrer' },
+  { label: 'DailyMed (NIH) Drug Labels', url: 'https://dailymed.nlm.nih.gov/', region: 'USA', rel: 'noopener noreferrer' },
+  { label: 'CDC Medication Safety', url: 'https://www.cdc.gov/medication-safety/', region: 'USA', rel: 'noopener noreferrer' },
   { label: 'Mayo Clinic Drugs & Supplements', url: 'https://www.mayoclinic.org/drugs-supplements', region: 'USA', rel: 'noopener noreferrer' },
   { label: 'WebMD Drugs & Medications', url: 'https://www.webmd.com/drugs/2/index', region: 'USA', rel: 'noopener noreferrer' },
-  { label: 'NICE British National Formulary (BNF)', url: 'https://bnf.nice.org.uk/', region: 'UK', rel: 'noopener noreferrer' },
-  { label: 'WHO Essential Medicines', url: 'https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines', region: 'Global', rel: 'noopener noreferrer' }
+  { label: 'Drugs.com US Drug Reference', url: 'https://www.drugs.com/', region: 'USA', rel: 'noopener noreferrer' },
+  { label: 'SAMHSA National Helpline (US)', url: 'https://www.samhsa.gov/find-help/national-helpline', region: 'USA', rel: 'noopener noreferrer' }
 ];
 
 const DEFAULT_CONFIG = {
@@ -59,8 +59,8 @@ const DEFAULT_CONFIG = {
     backlinks: []
   },
   localization: {
-    defaultLanguage: 'en-GB',
-    enabledLanguages: ['en-GB', 'en-IN', 'en-US', 'es', 'fr', 'de', 'hi', 'ar', 'ja', 'pt']
+    defaultLanguage: 'en-US',
+    enabledLanguages: ['en-US', 'es', 'en-GB', 'en-IN', 'fr', 'de', 'hi', 'ar', 'ja', 'pt']
   },
   currencies: FALLBACK_CURRENCIES,
   aiChat: {
@@ -298,7 +298,7 @@ const SettingsManagement = () => {
         ...prev.seo,
         targetRegions: [
           ...prev.seo.targetRegions,
-          { code: 'GB', name: 'United Kingdom & London', hreflang: 'en-GB', cityFocus: 'London', deliveryNote: 'Express UK Delivery', seoTitleSuffix: 'UK & London' }
+          { code: 'US', name: 'United States (Nationwide)', hreflang: 'en-US', cityFocus: 'All 50 States', deliveryNote: 'Express 2-4 Day US Delivery', seoTitleSuffix: 'USA' }
         ]
       }
     }));
@@ -321,7 +321,7 @@ const SettingsManagement = () => {
       ...prev,
       seo: {
         ...prev.seo,
-        backlinks: [...prev.seo.backlinks, { label: '', url: 'https://', region: 'USA & UK', rel: 'noopener noreferrer' }]
+        backlinks: [...prev.seo.backlinks, { label: '', url: 'https://', region: 'USA', rel: 'noopener noreferrer' }]
       }
     }));
   };
@@ -1006,7 +1006,7 @@ const SettingsManagement = () => {
                 />
                 <input
                   type="text"
-                  placeholder="Preset Label (UK English (USD))"
+                  placeholder="Preset Label (United States (USD))"
                   value={cur.localeLabel || ''}
                   onChange={(e) => updateCurrency(idx, 'localeLabel', e.target.value)}
                   className="sm:col-span-3 bg-white border border-gray-200 rounded-xl px-3 py-2 text-xs"

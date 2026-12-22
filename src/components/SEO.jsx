@@ -4,12 +4,69 @@ import { useLocation } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 
 const DEFAULT_REGIONS = [
-  { code: 'US', name: 'United States', hreflang: 'en-US' },
-  { code: 'GB', name: 'United Kingdom & London', hreflang: 'en-GB' },
-  { code: 'CA', name: 'Canada', hreflang: 'en-CA' },
-  { code: 'AU', name: 'Australia', hreflang: 'en-AU' },
-  { code: 'EU', name: 'European Union', hreflang: 'en' }
+  { code: 'US', name: 'United States (Nationwide)', hreflang: 'en-US', cityFocus: 'All 50 States', deliveryNote: 'Express 2-4 Day US Delivery' },
+  { code: 'US-ES', name: 'United States (Español)', hreflang: 'es-US', cityFocus: 'Miami, Los Angeles, Houston, New York', deliveryNote: 'Envío Rápido 2-4 Días EE. UU.' }
 ];
+
+export const DEFAULT_US_BACKLINKS = [
+  { label: 'FDA Drug Safety & Medications', url: 'https://www.fda.gov/drugs', region: 'USA', rel: 'noopener noreferrer' },
+  { label: 'MedlinePlus (NIH) Drug Info', url: 'https://medlineplus.gov/druginformation.html', region: 'USA', rel: 'noopener noreferrer' },
+  { label: 'DailyMed (NIH) Drug Labels', url: 'https://dailymed.nlm.nih.gov/', region: 'USA', rel: 'noopener noreferrer' },
+  { label: 'CDC Medication Safety', url: 'https://www.cdc.gov/medication-safety/', region: 'USA', rel: 'noopener noreferrer' },
+  { label: 'Mayo Clinic Drugs & Supplements', url: 'https://www.mayoclinic.org/drugs-supplements', region: 'USA', rel: 'noopener noreferrer' },
+  { label: 'WebMD Drugs & Medications', url: 'https://www.webmd.com/drugs/2/index', region: 'USA', rel: 'noopener noreferrer' },
+  { label: 'Drugs.com US Drug Reference', url: 'https://www.drugs.com/', region: 'USA', rel: 'noopener noreferrer' },
+  { label: 'SAMHSA National Helpline (US)', url: 'https://www.samhsa.gov/find-help/national-helpline', region: 'USA', rel: 'noopener noreferrer' }
+];
+
+const stripHtml = (val = '') =>
+  String(val)
+    .replace(/<style[^>]*>[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<script[^>]*>[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+const truncateMeta = (text = '', max = 160) => {
+  const clean = stripHtml(text);
+  if (clean.length <= max) return clean;
+  const sliced = clean.slice(0, max - 3);
+  const lastSpace = sliced.lastIndexOf(' ');
+  return `${(lastSpace > 80 ? sliced.slice(0, lastSpace) : sliced).trim()}...`;
+};
+
+const parseUsAddress = (rawAddress = '') => {
+  const fallback = {
+    '@type': 'PostalAddress',
+    streetAddress: '230 Oxford Rd',
+    addressLocality: 'Kenilworth',
+    addressRegion: 'IL',
+    postalCode: '60043',
+    addressCountry: 'US'
+  };
+  const trimmed = String(rawAddress || '').trim();
+  if (!trimmed) return fallback;
+
+  // Match typical US format: "230 Oxford Rd Kenilworth, IL 60043 USA"
+  const m = trimmed.match(/^(.*?)[,\s]+([A-Za-z\s]+),\s*([A-Z]{2})\s+(\d{5}(?:-\d{4})?)/);
+  if (m) {
+    return {
+      '@type': 'PostalAddress',
+      streetAddress: m[1].trim(),
+      addressLocality: m[2].trim(),
+      addressRegion: m[3].trim(),
+      postalCode: m[4].trim(),
+      addressCountry: 'US'
+    };
+  }
+  return {
+    '@type': 'PostalAddress',
+    streetAddress: trimmed,
+    addressCountry: 'US'
+  };
+};
 
 const SEO = ({
   title,
@@ -28,17 +85,24 @@ const SEO = ({
   const { pathname, search } = useLocation();
   const { language, activeCurrency, convertPrice } = useLanguage();
 
-  const siteTitle = config?.siteName || 'PharmaUniversal';
-  const tagline = config?.tagline || 'Trusted Online Pharmacy USA, UK, London & Worldwide';
-  const fullTitle = title ? `${title} | ${siteTitle}` : `${siteTitle} - ${tagline}`;
-  const siteDescription =
+  const siteTitle = config?.siteName || 'Pharma Universal';
+  const tagline = config?.tagline || 'Trusted US Online Pharmacy';
+  const rawTitle = title
+    ? `${title} | ${siteTitle}`
+    : (config?.seo?.title && config.seo.title.length <= 80 ? config.seo.title : `${siteTitle} | ${tagline}`);
+  const fullTitle = rawTitle.slice(0, 120);
+
+  const siteDescription = truncateMeta(
     description ||
-    config?.seo?.description ||
-    'Order authentic prescription-grade and OTC medicines online from a trusted pharmacy serving the USA, UK, London, Canada & Australia with fast, discreet tracked delivery.';
+      config?.seo?.description ||
+      'Shop quality pain relief, anxiety, and sleep medications online with fast, discreet tracked shipping across all 50 US states and USD checkout.',
+    160
+  );
+
   const siteKeywords =
     keywords ||
     config?.seo?.keywords ||
-    'buy medicines online, online pharmacy USA, UK online pharmacy, London pharmacy delivery, pain relief medication, anxiety medication, sleeping pills, generic medicines, pharmacy universal';
+    'US online pharmacy, buy medicine online USA, pain relief medication USA, anxiety relief tablets, sleep aids online USA, discreet US shipping, online pharmacy United States';
 
   const autoDetect = config?.seo?.autoDetectHostname !== false;
   const configuredBase = config?.seo?.canonicalBaseUrl?.replace(/\/+$/, '');
@@ -52,11 +116,26 @@ const SEO = ({
     ? rawOgImage
     : `${baseUrl}${rawOgImage.startsWith('/') ? '' : '/'}${rawOgImage}`;
 
-  const regions = (config?.seo?.targetRegions && config.seo.targetRegions.length > 0)
+  const rawRegions = (config?.seo?.targetRegions && config.seo.targetRegions.length > 0)
     ? config.seo.targetRegions
     : DEFAULT_REGIONS;
 
-  const ogLocale = language.replace('-', '_');
+  // Deduplicate hreflang entries (multiple US hub regions may share en-US)
+  const uniqueHreflangs = [];
+  const seenHreflang = new Set();
+  for (const r of rawRegions) {
+    const code = (r?.hreflang || '').trim();
+    if (code && !seenHreflang.has(code.toLowerCase())) {
+      seenHreflang.add(code.toLowerCase());
+      uniqueHreflangs.push(code);
+    }
+  }
+  if (!seenHreflang.has('en-us')) {
+    uniqueHreflangs.unshift('en-US');
+  }
+
+  const effectiveLang = language || 'en-US';
+  const ogLocale = effectiveLang.replace('-', '_');
   const robotsContent =
     config?.seo?.robotsDirective ||
     'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
@@ -71,16 +150,18 @@ const SEO = ({
     config?.socialLinks?.twitter,
     config?.socialLinks?.instagram,
     config?.socialLinks?.vimeo
-  ].filter((link) => typeof link === 'string' && link.startsWith('http'));
+  ].filter((link) => typeof link === 'string' && link.startsWith('http') && link !== 'https://facebook.com' && link !== 'https://twitter.com' && link !== 'https://instagram.com' && link !== 'https://vimeo.com');
+
+  const backlinks = Array.isArray(config?.seo?.backlinks) && config.seo.backlinks.length > 0
+    ? config.seo.backlinks
+    : DEFAULT_US_BACKLINKS;
+
+  const postalAddress = parseUsAddress(config?.contact?.address);
 
   const areaServed = [
     { '@type': 'Country', name: 'United States' },
-    { '@type': 'Country', name: 'United Kingdom' },
-    { '@type': 'City', name: 'London' },
-    { '@type': 'Country', name: 'Canada' },
-    { '@type': 'Country', name: 'Australia' },
-    ...regions
-      .filter((r) => !['US', 'GB', 'CA', 'AU'].includes(r.code))
+    ...rawRegions
+      .filter((r) => r?.name && !/^united states/i.test(r.name))
       .map((r) => ({ '@type': 'Place', name: r.cityFocus ? `${r.name} (${r.cityFocus})` : r.name }))
   ];
 
@@ -90,7 +171,11 @@ const SEO = ({
     name: siteTitle,
     url: baseUrl,
     logo: config?.logo?.startsWith('http') ? config.logo : `${baseUrl}${config?.logo || '/logo.png'}`,
+    image: resolvedImage,
     description: siteDescription,
+    address: postalAddress,
+    priceRange: '$$',
+    currenciesAccepted: 'USD',
     areaServed,
     medicalSpecialty: 'Pharmacy',
     contactPoint: {
@@ -98,8 +183,8 @@ const SEO = ({
       telephone: config?.contact?.phone || '+1-123-456-7890',
       email: config?.contact?.supportEmail || config?.contact?.email || 'support@pharmauniversal.com',
       contactType: 'customer service',
-      areaServed: ['US', 'GB', 'CA', 'AU', 'EU'],
-      availableLanguage: ['English', 'Spanish', 'French', 'German', 'Hindi', 'Arabic', 'Japanese', 'Portuguese']
+      areaServed: 'US',
+      availableLanguage: ['English', 'Spanish']
     },
     ...(socialSameAs.length > 0 ? { sameAs: socialSameAs } : {})
   };
@@ -109,7 +194,7 @@ const SEO = ({
     '@type': 'WebSite',
     name: siteTitle,
     url: baseUrl,
-    inLanguage: language,
+    inLanguage: effectiveLang,
     potentialAction: {
       '@type': 'SearchAction',
       target: `${baseUrl}/#/?s={search_term_string}&post_type=product`,
@@ -123,22 +208,25 @@ const SEO = ({
     name: fullTitle,
     url: canonicalUrl,
     description: siteDescription,
-    inLanguage: language,
+    inLanguage: effectiveLang,
+    audience: {
+      '@type': 'PeopleAudience',
+      geographicArea: {
+        '@type': 'Country',
+        name: 'United States'
+      }
+    },
     specialty: {
       '@type': 'MedicalSpecialty',
       name: 'Pharmacy'
     },
-    ...(Array.isArray(config?.seo?.backlinks) && config.seo.backlinks.length > 0
-      ? {
-          citation: config.seo.backlinks
-            .filter((b) => b?.url)
-            .map((b) => ({
-              '@type': 'CreativeWork',
-              name: b.label,
-              url: b.url
-            }))
-        }
-      : {})
+    citation: backlinks
+      .filter((b) => b?.url)
+      .map((b) => ({
+        '@type': 'CreativeWork',
+        name: b.label,
+        url: b.url
+      }))
   };
 
   const breadcrumbSchema = breadcrumbs && breadcrumbs.length > 0
@@ -155,6 +243,7 @@ const SEO = ({
     : null;
 
   const productPrices = product?.packages?.map((p) => Number(p.price)).filter((n) => !Number.isNaN(n)) || [];
+  const cleanProductDesc = stripHtml(product?.description || '') || siteDescription;
   const productSchema = product
     ? {
         '@context': 'https://schema.org',
@@ -162,7 +251,7 @@ const SEO = ({
         name: product.fullName || product.name,
         nonProprietaryName: product.name,
         image: product.image,
-        description: product.description || siteDescription,
+        description: cleanProductDesc.slice(0, 500),
         sku: product.slug,
         category: product.category?.name || 'Medicines',
         brand: { '@type': 'Brand', name: siteTitle },
@@ -173,7 +262,38 @@ const SEO = ({
           lowPrice: productPrices.length ? convertPrice(Math.min(...productPrices)).toFixed(2) : '0.00',
           highPrice: productPrices.length ? convertPrice(Math.max(...productPrices)).toFixed(2) : '0.00',
           offerCount: productPrices.length || 1,
-          availability: product.isAvailable !== false ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock'
+          availability: product.isAvailable !== false ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+          itemCondition: 'https://schema.org/NewCondition',
+          shippingDetails: {
+            '@type': 'OfferShippingDetails',
+            shippingDestination: {
+              '@type': 'DefinedRegion',
+              addressCountry: 'US'
+            },
+            deliveryTime: {
+              '@type': 'ShippingDeliveryTime',
+              handlingTime: {
+                '@type': 'QuantitativeValue',
+                minValue: 0,
+                maxValue: 1,
+                unitCode: 'DAY'
+              },
+              transitTime: {
+                '@type': 'QuantitativeValue',
+                minValue: 2,
+                maxValue: 4,
+                unitCode: 'DAY'
+              }
+            }
+          },
+          hasMerchantReturnPolicy: {
+            '@type': 'MerchantReturnPolicy',
+            applicableCountry: 'US',
+            returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+            merchantReturnDays: 30,
+            returnMethod: 'https://schema.org/ReturnByMail',
+            returnFees: 'https://schema.org/FreeReturn'
+          }
         }
       }
     : null;
@@ -182,7 +302,7 @@ const SEO = ({
     ? {
         '@context': 'https://schema.org',
         '@type': 'ItemList',
-        name: title || 'Featured Medicines Catalog',
+        name: title || 'Featured US Medicines Catalog',
         numberOfItems: itemList.length,
         itemListElement: itemList.slice(0, 20).map((item, idx) => ({
           '@type': 'ListItem',
@@ -204,7 +324,7 @@ const SEO = ({
             name: f.question,
             acceptedAnswer: {
               '@type': 'Answer',
-              text: f.answer
+              text: stripHtml(f.answer)
             }
           }))
       }
@@ -215,13 +335,14 @@ const SEO = ({
         '@context': 'https://schema.org',
         '@type': 'BlogPosting',
         headline: article.title,
-        description: article.excerpt || siteDescription,
+        description: truncateMeta(article.excerpt || siteDescription, 160),
         image: article.image || resolvedImage,
+        inLanguage: effectiveLang,
         datePublished: article.publishedAt || article.createdAt,
         dateModified: article.updatedAt || article.publishedAt || article.createdAt,
         author: {
           '@type': 'Person',
-          name: article.author || `${siteTitle} Editorial`
+          name: article.author || `${siteTitle} Editorial Team`
         },
         publisher: {
           '@type': 'Organization',
@@ -237,16 +358,18 @@ const SEO = ({
 
   return (
     <Helmet defer={false}>
-      <html lang={language} />
+      <html lang={effectiveLang} />
       <title>{fullTitle}</title>
       <meta name="description" content={siteDescription} />
       {siteKeywords && <meta name="keywords" content={siteKeywords} />}
       <meta name="robots" content={robotsContent} />
       <meta name="googlebot" content={robotsContent} />
+      <meta name="language" content={effectiveLang} />
       <meta name="distribution" content="global" />
       <meta name="rating" content="general" />
-      <meta name="geo.region" content="US;GB;GB-LND;CA;AU;EU" />
-      <meta name="geo.placename" content="United States, United Kingdom, London, Canada, Australia" />
+      <meta name="geo.region" content="US" />
+      <meta name="geo.placename" content="United States" />
+      <meta name="target_country" content="US" />
       <link rel="canonical" href={canonicalUrl} />
 
       {/* Search Engine Webmaster Verification Codes */}
@@ -260,12 +383,12 @@ const SEO = ({
         <meta name="yandex-verification" content={config.seo.yandexVerification.trim()} />
       )}
 
-      {/* Multi-country / Multi-language hreflang tags */}
-      {regions.map((region) => (
+      {/* Deduplicated US & configured hreflang tags */}
+      {uniqueHreflangs.map((hreflang) => (
         <link
-          key={region.hreflang}
+          key={hreflang}
           rel="alternate"
-          hrefLang={region.hreflang}
+          hrefLang={hreflang}
           href={canonicalUrl}
         />
       ))}
@@ -279,9 +402,11 @@ const SEO = ({
       <meta property="og:description" content={siteDescription} />
       <meta property="og:image" content={resolvedImage} />
       <meta property="og:locale" content={ogLocale} />
-      {regions.map((r) => (
-        <meta key={`og-${r.hreflang}`} property="og:locale:alternate" content={r.hreflang.replace('-', '_')} />
-      ))}
+      {uniqueHreflangs
+        .filter((h) => h.replace('-', '_') !== ogLocale)
+        .map((h) => (
+          <meta key={`og-${h}`} property="og:locale:alternate" content={h.replace('-', '_')} />
+        ))}
 
       {/* Twitter */}
       <meta name="twitter:card" content="summary_large_image" />

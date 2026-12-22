@@ -79,60 +79,63 @@ const FloatingActions = ({ config }) => {
         </motion.div>
       )}
 
-      {/* Support Chat Button (Draggable, opens PharmaAssist AI when enabled by admin) */}
-      {liveChatEnabled && !isChatOpen && (
-        <motion.div
-          drag
-          dragConstraints={constraintsRef}
-          dragElastic={0.1}
-          whileDrag={{ scale: 1.05, cursor: 'grabbing' }}
-          onDragStart={() => {
-            isDraggingRef.current = true;
-          }}
-          onDragEnd={() => {
-            setTimeout(() => {
-              isDraggingRef.current = false;
-            }, 120);
-          }}
-          onClick={handleChatClick}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              handleChatClick();
-            }
-          }}
-          aria-label="Open PharmaAssist AI Chat"
-          className="fixed bottom-12 right-6 z-60 flex gap-2 items-center pointer-events-auto cursor-pointer select-none"
-        >
+      {/* AI Chat temporarily hidden — remove "hidden" class below to re-enable */}
+      <div className="hidden">
+        {/* Support Chat Button (Draggable, opens PharmaAssist AI when enabled by admin) */}
+        {liveChatEnabled && !isChatOpen && (
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="bg-white px-4 py-2 rounded-xl shadow-xl flex items-center gap-2 border border-gray-100 hover:border-primary/40 transition-colors whitespace-nowrap"
+            drag
+            dragConstraints={constraintsRef}
+            dragElastic={0.1}
+            whileDrag={{ scale: 1.05, cursor: 'grabbing' }}
+            onDragStart={() => {
+              isDraggingRef.current = true;
+            }}
+            onDragEnd={() => {
+              setTimeout(() => {
+                isDraggingRef.current = false;
+              }, 120);
+            }}
+            onClick={handleChatClick}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                handleChatClick();
+              }
+            }}
+            aria-label="Open PharmaAssist AI Chat"
+            className="fixed bottom-12 right-6 z-60 flex gap-2 items-center pointer-events-auto cursor-pointer select-none"
           >
-            <span className="text-[15px] font-display font-semibold text-gray-700 pointer-events-none">
-              Chat with us 👋
-            </span>
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              className="bg-white px-4 py-2 rounded-xl shadow-xl flex items-center gap-2 border border-gray-100 hover:border-primary/40 transition-colors whitespace-nowrap"
+            >
+              <span className="text-[15px] font-display font-semibold text-gray-700 pointer-events-none">
+                Chat with us 👋
+              </span>
+            </motion.div>
+
+            <div className="w-14 h-14 bg-[#2B34E1] hover:bg-primary rounded-full flex items-center justify-center text-white shadow-2xl hover:scale-110 transition-all">
+              <MessageSquare fill="currentColor" size={28} className="pointer-events-none" />
+            </div>
           </motion.div>
+        )}
 
-          <div className="w-14 h-14 bg-[#2B34E1] hover:bg-primary rounded-full flex items-center justify-center text-white shadow-2xl hover:scale-110 transition-all">
-            <MessageSquare fill="currentColor" size={28} className="pointer-events-none" />
-          </div>
-        </motion.div>
-      )}
-
-      {/* PharmaAssist AI Live Chat Popup (Full screen on mobile, bottom-right floating on desktop) */}
-      {liveChatEnabled && (
-        <Suspense fallback={null}>
-          <PharmaAssistChat
-            isOpen={isChatOpen}
-            onClose={() => setIsChatOpen(false)}
-            onRemoteToggle={(enabled) => setLiveChatEnabled(enabled)}
-            config={config}
-          />
-        </Suspense>
-      )}
+        {/* PharmaAssist AI Live Chat Popup (Full screen on mobile, bottom-right floating on desktop) */}
+        {liveChatEnabled && (
+          <Suspense fallback={null}>
+            <PharmaAssistChat
+              isOpen={isChatOpen}
+              onClose={() => setIsChatOpen(false)}
+              onRemoteToggle={(enabled) => setLiveChatEnabled(enabled)}
+              config={config}
+            />
+          </Suspense>
+        )}
+      </div>
     </>
   );
 };

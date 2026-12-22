@@ -8,14 +8,14 @@ import facebookReview from "../assets/media/facebook-review.webp";
 import { useLanguage } from '../context/LanguageContext';
 
 const FALLBACK_BACKLINKS = [
-  { label: 'FDA Drug Safety & Information', url: 'https://www.fda.gov/drugs', region: 'USA', rel: 'noopener noreferrer' },
-  { label: 'NHS Medicines A-Z Guide', url: 'https://www.nhs.uk/medicines/', region: 'UK', rel: 'noopener noreferrer' },
-  { label: 'MedlinePlus Drug Encyclopedia', url: 'https://medlineplus.gov/druginformation.html', region: 'Global', rel: 'noopener noreferrer' },
-  { label: 'Drugs.com Medication Reference', url: 'https://www.drugs.com/', region: 'Global', rel: 'noopener noreferrer' },
+  { label: 'FDA Drug Safety & Medications', url: 'https://www.fda.gov/drugs', region: 'USA', rel: 'noopener noreferrer' },
+  { label: 'MedlinePlus (NIH) Drug Info', url: 'https://medlineplus.gov/druginformation.html', region: 'USA', rel: 'noopener noreferrer' },
+  { label: 'DailyMed (NIH) Drug Labels', url: 'https://dailymed.nlm.nih.gov/', region: 'USA', rel: 'noopener noreferrer' },
+  { label: 'CDC Medication Safety', url: 'https://www.cdc.gov/medication-safety/', region: 'USA', rel: 'noopener noreferrer' },
   { label: 'Mayo Clinic Drugs & Supplements', url: 'https://www.mayoclinic.org/drugs-supplements', region: 'USA', rel: 'noopener noreferrer' },
   { label: 'WebMD Drugs & Medications', url: 'https://www.webmd.com/drugs/2/index', region: 'USA', rel: 'noopener noreferrer' },
-  { label: 'NICE British National Formulary (BNF)', url: 'https://bnf.nice.org.uk/', region: 'UK', rel: 'noopener noreferrer' },
-  { label: 'WHO Essential Medicines', url: 'https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines', region: 'Global', rel: 'noopener noreferrer' }
+  { label: 'Drugs.com US Drug Reference', url: 'https://www.drugs.com/', region: 'USA', rel: 'noopener noreferrer' },
+  { label: 'SAMHSA National Helpline (US)', url: 'https://www.samhsa.gov/find-help/national-helpline', region: 'USA', rel: 'noopener noreferrer' }
 ];
 
 const Footer = ({ config, products }) => {
@@ -163,10 +163,11 @@ const Footer = ({ config, products }) => {
                 </h5>
                 <div className="flex flex-wrap gap-2">
                   {(config?.seo?.targetRegions?.length ? config.seo.targetRegions : [
-                    { code: 'US', name: 'United States', cityFocus: 'USA Nationwide' },
-                    { code: 'GB', name: 'United Kingdom & London', cityFocus: 'London' },
-                    { code: 'CA', name: 'Canada', cityFocus: 'Canada' },
-                    { code: 'EU', name: 'Europe', cityFocus: 'EU' }
+                    { code: 'US', name: 'United States (All 50 States)', deliveryNote: 'Express 2-4 Day US Delivery' },
+                    { code: 'US-NE', name: 'Northeast US', cityFocus: 'New York, Boston, Philadelphia' },
+                    { code: 'US-MW', name: 'Midwest US', cityFocus: 'Chicago, Detroit, Minneapolis' },
+                    { code: 'US-W', name: 'West Coast US', cityFocus: 'Los Angeles, Seattle, Phoenix' },
+                    { code: 'US-S', name: 'South US', cityFocus: 'Miami, Houston, Dallas, Atlanta' }
                   ]).map((reg, idx) => (
                     <span key={idx} className="px-2.5 py-1 rounded bg-white/5 border border-gray-800 text-[11px] text-gray-300">
                       {reg.name}{reg.deliveryNote ? ` • ${reg.deliveryNote}` : ''}

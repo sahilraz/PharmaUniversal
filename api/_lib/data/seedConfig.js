@@ -1,49 +1,56 @@
 import Config from '../models/Config.js';
 
 export const DEFAULT_CURRENCIES = [
-  { code: 'USD', symbol: '$', name: 'US Dollar', rate: 1, localeCode: 'en-GB', localeLabel: 'UK English (USD)', flag: '🇬🇧', isActive: true },
-  { code: 'INR', symbol: '₹', name: 'Indian Rupee', rate: 85, localeCode: 'en-IN', localeLabel: 'India English (INR)', flag: '🇮🇳', isActive: true },
-  { code: 'GBP', symbol: '£', name: 'British Pound', rate: 0.79, localeCode: 'en-GB', localeLabel: 'UK / London (GBP)', flag: '🇬🇧', isActive: true },
-  { code: 'EUR', symbol: '€', name: 'Euro', rate: 0.92, localeCode: 'de', localeLabel: 'Europe (EUR)', flag: '🇪🇺', isActive: true },
+  { code: 'USD', symbol: '$', name: 'US Dollar', rate: 1, localeCode: 'en-US', localeLabel: 'United States (USD)', flag: '🇺🇸', isActive: true },
   { code: 'CAD', symbol: 'C$', name: 'Canadian Dollar', rate: 1.38, localeCode: 'en-US', localeLabel: 'Canada (CAD)', flag: '🇨🇦', isActive: true },
-  { code: 'AUD', symbol: 'A$', name: 'Australian Dollar', rate: 1.54, localeCode: 'en-GB', localeLabel: 'Australia (AUD)', flag: '🇦🇺', isActive: true },
+  { code: 'GBP', symbol: '£', name: 'British Pound', rate: 0.79, localeCode: 'en-GB', localeLabel: 'UK (GBP)', flag: '🇬🇧', isActive: true },
+  { code: 'EUR', symbol: '€', name: 'Euro', rate: 0.92, localeCode: 'de', localeLabel: 'Europe (EUR)', flag: '🇪🇺', isActive: true },
+  { code: 'AUD', symbol: 'A$', name: 'Australian Dollar', rate: 1.54, localeCode: 'en-US', localeLabel: 'Australia (AUD)', flag: '🇦🇺', isActive: true },
+  { code: 'INR', symbol: '₹', name: 'Indian Rupee', rate: 85, localeCode: 'en-IN', localeLabel: 'India English (INR)', flag: '🇮🇳', isActive: true },
   { code: 'AED', symbol: 'د.إ ', name: 'UAE Dirham', rate: 3.67, localeCode: 'ar', localeLabel: 'UAE (AED)', flag: '🇦🇪', isActive: true },
   { code: 'JPY', symbol: '¥', name: 'Japanese Yen', rate: 152, localeCode: 'ja', localeLabel: 'Japan (JPY)', flag: '🇯🇵', isActive: true },
   { code: 'CHF', symbol: 'CHF ', name: 'Swiss Franc', rate: 0.88, localeCode: 'fr', localeLabel: 'Switzerland (CHF)', flag: '🇨🇭', isActive: true },
-  { code: 'SGD', symbol: 'S$', name: 'Singapore Dollar', rate: 1.34, localeCode: 'en-GB', localeLabel: 'Singapore (SGD)', flag: '🇸🇬', isActive: true }
+  { code: 'SGD', symbol: 'S$', name: 'Singapore Dollar', rate: 1.34, localeCode: 'en-US', localeLabel: 'Singapore (SGD)', flag: '🇸🇬', isActive: true }
 ];
 
 export const DEFAULT_BACKLINKS = [
   { label: 'FDA Drug Safety & Medications', url: 'https://www.fda.gov/drugs', region: 'USA', rel: 'noopener noreferrer' },
-  { label: 'NHS Medicines A-Z Guide', url: 'https://www.nhs.uk/medicines/', region: 'UK & London', rel: 'noopener noreferrer' },
-  { label: 'MedlinePlus NIH Drug Info', url: 'https://medlineplus.gov/druginformation.html', region: 'USA & Global', rel: 'noopener noreferrer' },
-  { label: 'Drugs.com Medication Guide', url: 'https://www.drugs.com/', region: 'Global', rel: 'noopener noreferrer' },
+  { label: 'MedlinePlus (NIH) Drug Info', url: 'https://medlineplus.gov/druginformation.html', region: 'USA', rel: 'noopener noreferrer' },
+  { label: 'DailyMed (NIH) Drug Labels', url: 'https://dailymed.nlm.nih.gov/', region: 'USA', rel: 'noopener noreferrer' },
+  { label: 'CDC Medication Safety', url: 'https://www.cdc.gov/medication-safety/', region: 'USA', rel: 'noopener noreferrer' },
   { label: 'Mayo Clinic Drugs & Supplements', url: 'https://www.mayoclinic.org/drugs-supplements', region: 'USA', rel: 'noopener noreferrer' },
-  { label: 'WebMD Drugs & Medications', url: 'https://www.webmd.com/drugs/2/index', region: 'Global', rel: 'noopener noreferrer' },
-  { label: 'NICE BNF Prescribing Guide', url: 'https://bnf.nice.org.uk/', region: 'UK & London', rel: 'noopener noreferrer' },
-  { label: 'WHO Essential Medicines', url: 'https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines', region: 'Global', rel: 'noopener noreferrer' }
+  { label: 'WebMD Drugs & Medications', url: 'https://www.webmd.com/drugs/2/index', region: 'USA', rel: 'noopener noreferrer' },
+  { label: 'Drugs.com US Drug Reference', url: 'https://www.drugs.com/', region: 'USA', rel: 'noopener noreferrer' },
+  { label: 'SAMHSA National Helpline (US)', url: 'https://www.samhsa.gov/find-help/national-helpline', region: 'USA', rel: 'noopener noreferrer' }
 ];
 
 export const DEFAULT_REGIONS = [
-  { code: 'US', name: 'United States', hreflang: 'en-US', cityFocus: 'New York, Chicago, Los Angeles', deliveryNote: 'Express 2-4 Day US Delivery', seoTitleSuffix: 'USA' },
-  { code: 'GB', name: 'United Kingdom & London', hreflang: 'en-GB', cityFocus: 'London, Manchester, Birmingham', deliveryNote: 'Next-Day & Express UK Dispatch', seoTitleSuffix: 'UK & London' },
-  { code: 'CA', name: 'Canada', hreflang: 'en-CA', cityFocus: 'Toronto, Vancouver', deliveryNote: 'Tracked Express Shipping', seoTitleSuffix: 'Canada' },
-  { code: 'AU', name: 'Australia', hreflang: 'en-AU', cityFocus: 'Sydney, Melbourne', deliveryNote: 'Fast International Shipping', seoTitleSuffix: 'Australia' },
-  { code: 'EU', name: 'Europe', hreflang: 'de', cityFocus: 'Berlin, Paris, Madrid', deliveryNote: 'Discreet EU Fulfillment', seoTitleSuffix: 'Europe' }
+  { code: 'US', name: 'United States (Nationwide)', hreflang: 'en-US', cityFocus: 'All 50 US States', deliveryNote: 'Express 2-4 Day US Delivery', seoTitleSuffix: 'USA' },
+  { code: 'US-NE', name: 'Northeast US', hreflang: 'en-US', cityFocus: 'New York, Boston, Philadelphia, NJ', deliveryNote: '2-3 Day Tracked US Shipping', seoTitleSuffix: 'Northeast USA' },
+  { code: 'US-MW', name: 'Midwest US', hreflang: 'en-US', cityFocus: 'Chicago, Detroit, Minneapolis, Columbus', deliveryNote: '2-4 Day Tracked US Shipping', seoTitleSuffix: 'Midwest USA' },
+  { code: 'US-W', name: 'West Coast US', hreflang: 'en-US', cityFocus: 'Los Angeles, San Francisco, Seattle, Phoenix', deliveryNote: '2-4 Day Tracked US Shipping', seoTitleSuffix: 'West Coast USA' },
+  { code: 'US-S', name: 'South US', hreflang: 'en-US', cityFocus: 'Miami, Houston, Dallas, Atlanta', deliveryNote: '2-4 Day Tracked US Shipping', seoTitleSuffix: 'South USA' },
+  { code: 'US-ES', name: 'United States (Español)', hreflang: 'es-US', cityFocus: 'Miami, Los Angeles, Houston, New York', deliveryNote: 'Envío Rápido 2-4 Días EE. UU.', seoTitleSuffix: 'EE. UU.' }
 ];
+
+export const DEFAULT_US_SEO = {
+  title: 'Pharma Universal | Trusted US Online Pharmacy',
+  description: 'Shop quality pain relief, anxiety, and sleep medications online with fast, discreet tracked shipping across all 50 US states and secure USD checkout.',
+  keywords: 'US online pharmacy, buy medicine online USA, pain relief medication USA, anxiety relief medication, sleep aids online USA, discreet US shipping, online pharmacy United States, fast US delivery'
+};
 
 async function seedConfig() {
   const config = await Config.findOne();
   if (!config) {
     await Config.create({
       siteName: 'Pharma Universal',
-      tagline: 'A Trusted Online Pharmacy',
+      tagline: 'Trusted US Online Pharmacy',
       logo: 'https://pharmauniversal.com/wp-content/uploads/2022/09/logo.png.webp',
       banners: [
         {
           image: 'https://pharmauniversal.com/wp-content/uploads/2023/08/pu-bnr-1.webp',
-          title: 'Trusted Online Pharmacy',
-          subtitle: 'Fast Discreet Delivery Across USA, UK, London & Worldwide',
+          title: 'Trusted US Online Pharmacy',
+          subtitle: 'Fast, Discreet Tracked Delivery Across All 50 US States',
           link: '/shop',
           isActive: true
         }
@@ -55,9 +62,7 @@ async function seedConfig() {
         supportEmail: 'support@pharmauniversal.com'
       },
       seo: {
-        title: 'Pharma Universal - Trusted Online Pharmacy USA, UK & London',
-        description: 'Buy verified pain relief, anxiety, and insomnia medications online with fast discreet delivery across the USA, UK, London, Canada, and Europe.',
-        keywords: 'online pharmacy USA, online pharmacy UK, London online pharmacy, buy pain medication online, sleeping pills online UK USA, anxiety medication delivery, zopiclone, tramadol, alprazolam, diazepam, tapentadol, carisoprodol',
+        ...DEFAULT_US_SEO,
         ogImage: '/og-image.jpg',
         autoDetectHostname: true,
         robotsDirective: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
@@ -65,8 +70,8 @@ async function seedConfig() {
         backlinks: DEFAULT_BACKLINKS
       },
       localization: {
-        defaultLanguage: 'en-GB',
-        enabledLanguages: ['en-GB', 'en-IN', 'en-US', 'es', 'fr', 'de', 'hi', 'ar', 'ja', 'pt']
+        defaultLanguage: 'en-US',
+        enabledLanguages: ['en-US', 'es', 'en-GB', 'en-IN', 'fr', 'de', 'hi', 'ar', 'ja', 'pt']
       },
       currencies: DEFAULT_CURRENCIES,
       socialLinks: {
@@ -76,7 +81,7 @@ async function seedConfig() {
         vimeo: 'https://vimeo.com'
       }
     });
-    console.log('Default config seeded');
+    console.log('Default US config seeded');
   } else {
     let dirty = false;
     if (!Array.isArray(config.currencies) || config.currencies.length === 0) {
@@ -100,7 +105,7 @@ async function seedConfig() {
     }
     if (dirty) {
       await config.save();
-      console.log('Default currencies & SEO backlinks updated on existing config');
+      console.log('Default US SEO config updated on existing config');
     }
   }
 }

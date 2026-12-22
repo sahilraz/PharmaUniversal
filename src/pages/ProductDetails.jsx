@@ -181,7 +181,7 @@ Please let me know how to proceed.`;
     <div className="min-h-screen bg-white font-display">
       <SEO
         title={product.fullName || product.name}
-        description={product.description || `Buy ${product.fullName || product.name} online with verified quality and discreet shipping to USA, UK & London.`}
+        description={product.description || `Buy ${product.fullName || product.name} online with verified quality and fast discreet shipping across the United States.`}
         image={product.image}
         product={product}
         breadcrumbs={[

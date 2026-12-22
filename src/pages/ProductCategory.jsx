@@ -112,8 +112,8 @@ const ProductCategory = ({ products, categories, config }) => {
     <div className="min-h-screen bg-white pb-20 font-display">
       <SEO
         title={category?.name || 'Category'}
-        description={`Order ${category?.name || 'pharmacy medicines'} online from ${config?.siteName || 'Pharma Universal'} with fast shipping across the USA, UK, London, and Worldwide.`}
-        keywords={`${category?.name || 'medicines'}, buy ${category?.name || 'medicines'} online, pharmacy USA, pharmacy UK`}
+        description={`Order ${category?.name || 'pharmacy medicines'} online from ${config?.siteName || 'Pharma Universal'} with fast, discreet tracked shipping across all 50 US states.`}
+        keywords={`${category?.name || 'medicines'}, buy ${category?.name || 'medicines'} online USA, US online pharmacy, discreet US delivery`}
         itemList={filteredProducts}
         faqItems={faqs}
         breadcrumbs={[

@@ -90,7 +90,7 @@ const FAQ = ({ config }) => {
     <div className="bg-white min-h-screen font-display">
       <SEO
         title="Frequently Asked Questions (FAQ)"
-        description="Answers to common questions about ordering medicines online, tracking delivery in the USA, UK & London, secure payment, and medication quality."
+        description="Answers to common questions about ordering medicines online, fast tracked delivery across the United States, secure USD payment, and product quality."
         faqItems={faqData}
         breadcrumbs={[
           { name: 'Home', path: '/' },

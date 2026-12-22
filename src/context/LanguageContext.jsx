@@ -16,16 +16,16 @@ export const LANGUAGES = [
 ];
 
 export const FALLBACK_CURRENCIES = [
-  { code: 'USD', symbol: '$', name: 'US Dollar', rate: 1, localeCode: 'en-GB', localeLabel: 'UK English (USD)', flag: '🇬🇧', isActive: true },
-  { code: 'INR', symbol: '₹', name: 'Indian Rupee', rate: 85, localeCode: 'en-IN', localeLabel: 'India English (INR)', flag: '🇮🇳', isActive: true },
-  { code: 'GBP', symbol: '£', name: 'British Pound', rate: 0.79, localeCode: 'en-GB', localeLabel: 'UK / London (GBP)', flag: '🇬🇧', isActive: true },
-  { code: 'EUR', symbol: '€', name: 'Euro', rate: 0.92, localeCode: 'de', localeLabel: 'Europe (EUR)', flag: '🇪🇺', isActive: true },
+  { code: 'USD', symbol: '$', name: 'US Dollar', rate: 1, localeCode: 'en-US', localeLabel: 'United States (USD)', flag: '🇺🇸', isActive: true },
   { code: 'CAD', symbol: 'C$', name: 'Canadian Dollar', rate: 1.38, localeCode: 'en-US', localeLabel: 'Canada (CAD)', flag: '🇨🇦', isActive: true },
-  { code: 'AUD', symbol: 'A$', name: 'Australian Dollar', rate: 1.54, localeCode: 'en-GB', localeLabel: 'Australia (AUD)', flag: '🇦🇺', isActive: true },
+  { code: 'GBP', symbol: '£', name: 'British Pound', rate: 0.79, localeCode: 'en-GB', localeLabel: 'UK (GBP)', flag: '🇬🇧', isActive: true },
+  { code: 'EUR', symbol: '€', name: 'Euro', rate: 0.92, localeCode: 'de', localeLabel: 'Europe (EUR)', flag: '🇪🇺', isActive: true },
+  { code: 'AUD', symbol: 'A$', name: 'Australian Dollar', rate: 1.54, localeCode: 'en-US', localeLabel: 'Australia (AUD)', flag: '🇦🇺', isActive: true },
+  { code: 'INR', symbol: '₹', name: 'Indian Rupee', rate: 85, localeCode: 'en-IN', localeLabel: 'India English (INR)', flag: '🇮🇳', isActive: true },
   { code: 'AED', symbol: 'د.إ ', name: 'UAE Dirham', rate: 3.67, localeCode: 'ar', localeLabel: 'UAE (AED)', flag: '🇦🇪', isActive: true },
   { code: 'JPY', symbol: '¥', name: 'Japanese Yen', rate: 152, localeCode: 'ja', localeLabel: 'Japan (JPY)', flag: '🇯🇵', isActive: true },
   { code: 'CHF', symbol: 'CHF ', name: 'Swiss Franc', rate: 0.88, localeCode: 'fr', localeLabel: 'Switzerland (CHF)', flag: '🇨🇭', isActive: true },
-  { code: 'SGD', symbol: 'S$', name: 'Singapore Dollar', rate: 1.34, localeCode: 'en-GB', localeLabel: 'Singapore (SGD)', flag: '🇸🇬', isActive: true }
+  { code: 'SGD', symbol: 'S$', name: 'Singapore Dollar', rate: 1.34, localeCode: 'en-US', localeLabel: 'Singapore (SGD)', flag: '🇸🇬', isActive: true }
 ];
 
 const TRANSLATIONS = {
@@ -78,7 +78,7 @@ export const LanguageProvider = ({ config, isAdminRoute = false, children }) => 
     return raw.filter((c) => c && c.isActive !== false).slice(0, 10);
   }, [config]);
 
-  const defaultLang = config?.localization?.defaultLanguage || 'en-GB';
+  const defaultLang = config?.localization?.defaultLanguage || 'en-US';
   const defaultCurrency = currencies[0]?.code || 'USD';
 
   const [language, setLanguage] = useState(() => {
@@ -99,7 +99,7 @@ export const LanguageProvider = ({ config, isAdminRoute = false, children }) => 
 
   useEffect(() => {
     if (!enabledCodes.includes(language)) {
-      setLanguage(enabledCodes[0] || 'en-GB');
+      setLanguage(enabledCodes[0] || 'en-US');
     }
   }, [enabledCodes, language]);
 

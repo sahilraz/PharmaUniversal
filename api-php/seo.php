@@ -28,16 +28,22 @@ function serve_sitemap_xml(): never
         $categories = $pdo->query('SELECT `slug` FROM `categories`')->fetchAll();
         $blogs = $pdo->query('SELECT `slug`, `updatedAt`, `publishedAt` FROM `blogs` WHERE `isPublished` = 1')->fetchAll();
 
-        $regions = !empty($config['seo']['targetRegions']) && is_array($config['seo']['targetRegions'])
+        $rawRegions = !empty($config['seo']['targetRegions']) && is_array($config['seo']['targetRegions'])
             ? $config['seo']['targetRegions']
-            : [
-                ['hreflang' => 'en-US'],
-                ['hreflang' => 'en-GB'],
-                ['hreflang' => 'en-CA'],
-                ['hreflang' => 'es'],
-                ['hreflang' => 'fr'],
-                ['hreflang' => 'de'],
-            ];
+            : [['hreflang' => 'en-US'], ['hreflang' => 'es-US']];
+        $regions = [];
+        $seenHreflangs = [];
+        foreach ($rawRegions as $r) {
+            $h = trim((string) ($r['hreflang'] ?? ''));
+            $low = strtolower($h);
+            if ($h !== '' && !isset($seenHreflangs[$low])) {
+                $seenHreflangs[$low] = true;
+                $regions[] = ['hreflang' => $h];
+            }
+        }
+        if (!isset($seenHreflangs['en-us'])) {
+            array_unshift($regions, ['hreflang' => 'en-US']);
+        }
 
         $nowIso = gmdate('Y-m-d\TH:i:s.000\Z');
         $staticPaths = [
