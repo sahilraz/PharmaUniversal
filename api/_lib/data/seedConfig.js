@@ -34,9 +34,9 @@ export const DEFAULT_REGIONS = [
 ];
 
 export const DEFAULT_US_SEO = {
-  title: 'Pharma Universal | Trusted US Online Pharmacy',
-  description: 'Shop quality pain relief, anxiety, and sleep medications online with fast, discreet tracked shipping across all 50 US states and secure USD checkout.',
-  keywords: 'US online pharmacy, buy medicine online USA, pain relief medication USA, anxiety relief medication, sleep aids online USA, discreet US shipping, online pharmacy United States, fast US delivery'
+  title: 'Pharma Universal | Online Pharmacy in USA for Quality Medications',
+  description: 'PharmaUniversal is a trusted online pharmacy in the USA. Fast, discreet 2-4 day tracked US delivery for pain relief, anxiety, sleep aids & wellness medications.',
+  keywords: 'pharmauniversal, pharma universal, online pharmacy USA, buy medicine online USA, pain relief medication USA, anxiety relief medication, sleep aids online USA, discreet US shipping, online pharmacy United States, fast US delivery'
 };
 
 async function seedConfig() {

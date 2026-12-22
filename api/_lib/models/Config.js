@@ -63,9 +63,9 @@ const configSchema = new mongoose.Schema({
     supportEmail: { type: String, default: 'support@pharmauniversal.com' }
   },
   seo: {
-    title: { type: String, default: 'Pharma Universal | Trusted US Online Pharmacy' },
-    description: { type: String, default: 'Shop quality pain relief, anxiety, and sleep medications online with fast, discreet tracked shipping across all 50 US states and secure USD checkout.' },
-    keywords: { type: String, default: 'US online pharmacy, buy medicine online USA, pain relief medication USA, anxiety relief medication, sleep aids online USA, discreet US shipping, online pharmacy United States, fast US delivery' },
+    title: { type: String, default: 'Pharma Universal | Online Pharmacy in USA for Quality Medications' },
+    description: { type: String, default: 'PharmaUniversal is a trusted online pharmacy in the USA. Fast, discreet 2-4 day tracked US delivery for pain relief, anxiety, sleep aids & wellness medications.' },
+    keywords: { type: String, default: 'pharmauniversal, pharma universal, online pharmacy USA, buy medicine online USA, pain relief medication USA, anxiety relief medication, sleep aids online USA, discreet US shipping, online pharmacy United States, fast US delivery' },
     ogImage: { type: String, default: '/og-image.jpg' },
     canonicalBaseUrl: { type: String, default: '' },
     autoDetectHostname: { type: Boolean, default: true },

@@ -86,10 +86,12 @@ const SEO = ({
   const { language, activeCurrency, convertPrice } = useLanguage();
 
   const siteTitle = config?.siteName || 'Pharma Universal';
-  const tagline = config?.tagline || 'Trusted US Online Pharmacy';
-  const rawTitle = title
-    ? `${title} | ${siteTitle}`
-    : (config?.seo?.title && config.seo.title.length <= 80 ? config.seo.title : `${siteTitle} | ${tagline}`);
+  const tagline = config?.tagline || 'Online Pharmacy in USA for Quality Medications';
+  const isHomePage = !title || title.toLowerCase() === 'home';
+  const configuredTitle = (config?.seo?.title || '').trim();
+  const rawTitle = isHomePage
+    ? (configuredTitle && configuredTitle.length <= 100 ? configuredTitle : `${siteTitle} | ${tagline}`)
+    : `${title} | ${siteTitle}`;
   const fullTitle = rawTitle.slice(0, 120);
 
   const siteDescription = truncateMeta(
@@ -109,7 +111,7 @@ const SEO = ({
   const baseUrl = (!autoDetect && configuredBase) ? configuredBase : window.location.origin;
 
   const routePath = url || `${pathname}${search || ''}`;
-  const canonicalUrl = routePath === '/' ? `${baseUrl}/` : `${baseUrl}/#${routePath}`;
+  const canonicalUrl = routePath === '/' ? `${baseUrl}/` : `${baseUrl}${routePath}`;
 
   const rawOgImage = image || config?.seo?.ogImage || config?.logo || '/logo.png';
   const resolvedImage = rawOgImage.startsWith('http')
@@ -169,6 +171,7 @@ const SEO = ({
     '@context': 'https://schema.org',
     '@type': ['Pharmacy', 'MedicalOrganization'],
     name: siteTitle,
+    alternateName: ['PharmaUniversal', 'Pharma Universal', 'Pharma Universal USA'],
     url: baseUrl,
     logo: config?.logo?.startsWith('http') ? config.logo : `${baseUrl}${config?.logo || '/logo.png'}`,
     image: resolvedImage,
@@ -192,14 +195,31 @@ const SEO = ({
   const websiteSchema = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: siteTitle,
+    name: 'PharmaUniversal',
+    alternateName: [siteTitle, 'Pharma Universal USA'],
     url: baseUrl,
     inLanguage: effectiveLang,
     potentialAction: {
       '@type': 'SearchAction',
-      target: `${baseUrl}/#/?s={search_term_string}&post_type=product`,
+      target: `${baseUrl}/?s={search_term_string}&post_type=product`,
       'query-input': 'required name=search_term_string'
     }
+  };
+
+  const siteNavigationSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Site Navigation',
+    itemListElement: [
+      { '@type': 'SiteNavigationElement', position: 1, name: 'Shop All Medications', url: `${baseUrl}/shop` },
+      { '@type': 'SiteNavigationElement', position: 2, name: 'Pain Medications', url: `${baseUrl}/product-category/pain-treatment` },
+      { '@type': 'SiteNavigationElement', position: 3, name: 'Anxiety Medications', url: `${baseUrl}/product-category/anxiety` },
+      { '@type': 'SiteNavigationElement', position: 4, name: 'Sleeping Pills', url: `${baseUrl}/product-category/sleeping-pills` },
+      { '@type': 'SiteNavigationElement', position: 5, name: 'Anti Depressants', url: `${baseUrl}/product-category/anti-depressants` },
+      { '@type': 'SiteNavigationElement', position: 6, name: 'US Delivery Policy', url: `${baseUrl}/delivery-policy` },
+      { '@type': 'SiteNavigationElement', position: 7, name: 'FAQ', url: `${baseUrl}/faq` },
+      { '@type': 'SiteNavigationElement', position: 8, name: 'Contact Us', url: `${baseUrl}/contact-us` }
+    ]
   };
 
   const medicalWebPageSchema = {
@@ -237,7 +257,7 @@ const SEO = ({
           '@type': 'ListItem',
           position: idx + 1,
           name: b.name,
-          item: b.path === '/' ? `${baseUrl}/` : `${baseUrl}/#${b.path}`
+          item: b.path === '/' ? `${baseUrl}/` : `${baseUrl}${b.path}`
         }))
       }
     : null;
@@ -302,13 +322,18 @@ const SEO = ({
     ? {
         '@context': 'https://schema.org',
         '@type': 'ItemList',
-        name: title || 'Featured US Medicines Catalog',
+        name: (title && title.toLowerCase() !== 'home') ? title : 'Popular US Medications',
         numberOfItems: itemList.length,
         itemListElement: itemList.slice(0, 20).map((item, idx) => ({
           '@type': 'ListItem',
           position: idx + 1,
-          name: item.fullName || item.name,
-          url: item.slug ? `${baseUrl}/#/shop/${item.slug}` : canonicalUrl
+          item: {
+            '@type': 'Product',
+            name: item.fullName || item.name,
+            url: item.slug ? `${baseUrl}/shop/${item.slug}` : canonicalUrl,
+            ...(item.image ? { image: item.image } : {}),
+            ...(item.description ? { description: truncateMeta(item.description, 160) } : {})
+          }
         }))
       }
     : null;
@@ -420,6 +445,7 @@ const SEO = ({
       {/* Structured Data JSON-LD */}
       <script type="application/ld+json">{JSON.stringify(organizationSchema)}</script>
       <script type="application/ld+json">{JSON.stringify(websiteSchema)}</script>
+      <script type="application/ld+json">{JSON.stringify(siteNavigationSchema)}</script>
       <script type="application/ld+json">{JSON.stringify(medicalWebPageSchema)}</script>
       {breadcrumbSchema && (
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>

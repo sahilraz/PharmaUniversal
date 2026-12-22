@@ -29,7 +29,17 @@ Zero Composer packages, zero `vendor/`, zero MongoDB extension required—just p
    npm run build
    ```
    Upload the **contents** of `dist/` directly into `public_html/`.
-   *(Because the frontend uses `HashRouter`, no root `.htaccess` is needed.)*
+   *(Because the frontend now uses clean `BrowserRouter` URLs for SEO, add a fallback rule in `public_html/.htaccess` if deploying on cPanel:)*
+   ```apache
+   <IfModule mod_rewrite.c>
+     RewriteEngine On
+     RewriteRule ^(sitemap\.xml|robots\.txt)$ api/index.php [L]
+     RewriteCond %{REQUEST_URI} !^/api/
+     RewriteCond %{REQUEST_FILENAME} !-f
+     RewriteCond %{REQUEST_FILENAME} !-d
+     RewriteRule ^ index.html [L]
+   </IfModule>
+   ```
 
 4. **Upload the PHP backend:**
    Upload the contents of `api-php/` (including `.htaccess`) into `public_html/api/`.

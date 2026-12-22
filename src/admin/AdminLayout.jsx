@@ -141,7 +141,7 @@ const AdminLayout = ({ children }) => {
               {/* Footer Sign Out */}
               <div className="p-3 border-t border-white/10 space-y-2">
                 <a
-                  href="/#/"
+                  href="/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full flex items-center gap-3.5 px-3.5 py-2.5 text-gray-400 hover:bg-white/5 hover:text-primary rounded-2xl transition-all text-sm font-semibold"
@@ -186,7 +186,7 @@ const AdminLayout = ({ children }) => {
 
           <div className="flex items-center gap-3 sm:gap-4">
             <a
-              href="/#/"
+              href="/"
               target="_blank"
               rel="noopener noreferrer"
               className="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-gray-200 text-xs font-bold text-gray-600 hover:border-primary hover:text-primary transition-colors"

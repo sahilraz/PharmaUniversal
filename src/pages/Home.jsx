@@ -19,7 +19,6 @@ const Home = ({ config, products, categories, offers = [], blogs = [], loading =
   return (
     <>
       <SEO
-        title="Home"
         description={config?.seo?.description}
         config={config}
         itemList={products}

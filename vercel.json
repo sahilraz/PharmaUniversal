@@ -4,6 +4,18 @@
     {
       "source": "/api/:path*",
       "destination": "/api/server.js"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/server.js"
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "/api/server.js"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
     }
   ]
 }

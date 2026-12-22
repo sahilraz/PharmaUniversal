@@ -9,7 +9,7 @@ function serve_robots_txt(): never
 
         header('Cache-Control: public, max-age=3600');
         header('Content-Type: text/plain; charset=utf-8');
-        echo "User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /#/admin\nDisallow: /api/\n\nSitemap: {$baseUrl}/sitemap.xml\n";
+        echo "User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nSitemap: {$baseUrl}/sitemap.xml\n";
     } catch (Throwable) {
         header('Content-Type: text/plain; charset=utf-8');
         echo "User-agent: *\nAllow: /\nDisallow: /api/\n";
@@ -56,7 +56,7 @@ function serve_sitemap_xml(): never
         $entries = [];
         foreach ($staticPaths as $p) {
             $entries[] = [
-                'loc' => $baseUrl . '/#' . ($p === '/' ? '/' : $p),
+                'loc' => $baseUrl . $p,
                 'priority' => $p === '/' ? '1.0' : '0.8',
                 'lastmod' => $nowIso,
             ];
@@ -64,7 +64,7 @@ function serve_sitemap_xml(): never
         foreach ($categories as $c) {
             if (!empty($c['slug'])) {
                 $entries[] = [
-                    'loc' => $baseUrl . '/#/product-category/' . rawurlencode((string) $c['slug']),
+                    'loc' => $baseUrl . '/product-category/' . rawurlencode((string) $c['slug']),
                     'priority' => '0.85',
                     'lastmod' => $nowIso,
                 ];
@@ -75,7 +75,7 @@ function serve_sitemap_xml(): never
                 continue;
             }
             $entries[] = [
-                'loc' => $baseUrl . '/#/shop/' . rawurlencode((string) $p['slug']),
+                'loc' => $baseUrl . '/shop/' . rawurlencode((string) $p['slug']),
                 'priority' => '0.9',
                 'lastmod' => format_iso_date($p['updatedAt'] ?? null) ?? $nowIso,
             ];
@@ -83,7 +83,7 @@ function serve_sitemap_xml(): never
         foreach ($blogs as $b) {
             if (!empty($b['slug'])) {
                 $entries[] = [
-                    'loc' => $baseUrl . '/#/blog?post=' . rawurlencode((string) $b['slug']),
+                    'loc' => $baseUrl . '/blog?post=' . rawurlencode((string) $b['slug']),
                     'priority' => '0.75',
                     'lastmod' => format_iso_date($b['updatedAt'] ?? $b['publishedAt'] ?? null) ?? $nowIso,
                 ];

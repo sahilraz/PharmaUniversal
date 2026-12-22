@@ -1730,7 +1730,7 @@ app.get('/robots.txt', async (req, res) => {
     res.set('Cache-Control', 'public, max-age=3600');
     res.type('text/plain');
     res.send(
-      `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /#/admin\nDisallow: /api/\n\nSitemap: ${baseUrl}/sitemap.xml\n`
+      `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nSitemap: ${baseUrl}/sitemap.xml\n`
     );
   } catch {
     res.type('text/plain').send('User-agent: *\nAllow: /\nDisallow: /api/\n');
@@ -1772,10 +1772,10 @@ app.get('/sitemap.xml', async (req, res) => {
     ];
 
     const urlEntries = [
-      ...staticPaths.map((p) => ({ loc: `${baseUrl}/#${p === '/' ? '/' : p}`, priority: p === '/' ? '1.0' : '0.8', lastmod: new Date().toISOString() })),
-      ...categories.map((c) => ({ loc: `${baseUrl}/#/product-category/${encodeURIComponent(c.slug)}`, priority: '0.85', lastmod: new Date().toISOString() })),
-      ...products.map((p) => ({ loc: `${baseUrl}/#/shop/${encodeURIComponent(p.slug)}`, priority: '0.9', lastmod: (p.updatedAt || new Date()).toISOString() })),
-      ...blogs.map((b) => ({ loc: `${baseUrl}/#/blog?post=${encodeURIComponent(b.slug)}`, priority: '0.75', lastmod: (b.updatedAt || b.publishedAt || new Date()).toISOString() }))
+      ...staticPaths.map((p) => ({ loc: `${baseUrl}${p}`, priority: p === '/' ? '1.0' : '0.8', lastmod: new Date().toISOString() })),
+      ...categories.map((c) => ({ loc: `${baseUrl}/product-category/${encodeURIComponent(c.slug)}`, priority: '0.85', lastmod: new Date().toISOString() })),
+      ...products.map((p) => ({ loc: `${baseUrl}/shop/${encodeURIComponent(p.slug)}`, priority: '0.9', lastmod: (p.updatedAt || new Date()).toISOString() })),
+      ...blogs.map((b) => ({ loc: `${baseUrl}/blog?post=${encodeURIComponent(b.slug)}`, priority: '0.75', lastmod: (b.updatedAt || b.publishedAt || new Date()).toISOString() }))
     ];
 
     const xml = `<?xml version="1.0" encoding="UTF-8"?>
