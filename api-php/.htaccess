@@ -1,0 +1,22 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Pass Authorization: Bearer <token> header to PHP on cPanel (CGI/FastCGI/LiteSpeed)
+  RewriteCond %{HTTP:Authorization} .
+  RewriteRule ^ - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+  # Block direct HTTP access to env, SQL dumps, helper scripts, and docs
+  RewriteRule ^(\.env.*|.*\.sql|config\.php|mail\.php|chat\.php|seo\.php|README\.md)$ - [F,L,NC]
+
+  # Route everything else in /api/ to index.php
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+# Disable compression on SSE endpoint so live chat events flush immediately
+<IfModule mod_setenvif.c>
+  SetEnvIf Request_URI "/chat/stream$" no-gzip=1
+</IfModule>

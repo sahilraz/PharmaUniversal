@@ -1,10 +1,10 @@
 import React, { Suspense, lazy } from 'react';
 import Hero from '../components/Hero';
 import WelcomeSection from '../components/WelcomeSection';
+import ProductSection from '../components/ProductSection';
 import SEO from '../components/SEO';
 
 const OfferWall = lazy(() => import('../components/OfferWall'));
-const ProductSection = lazy(() => import('../components/ProductSection'));
 const CatPro = lazy(() => import('../components/CatPro'));
 const WhyUs = lazy(() => import('../components/WhyUs'));
 const BlogSection = lazy(() => import('../components/BlogSection'));
@@ -30,9 +30,7 @@ const Home = ({ config, products, categories, offers = [], blogs = [], loading =
         <OfferWall offers={offers} config={config} />
       </Suspense>
       <WelcomeSection config={config} />
-      <Suspense fallback={<SectionFallback />}>
-        <ProductSection products={products} loading={loading} />
-      </Suspense>
+      <ProductSection products={products} loading={loading} />
       <Suspense fallback={<SectionFallback />}>
         <CatPro categories={categories} products={products} config={config} />
       </Suspense>
